@@ -28,7 +28,6 @@ Built and maintained by the Naira maintainers in [naira-project/naira](https://g
 | [openai_api_models](https://github.com/naira-project/naira/tree/main/plugins/cmd/openai_api_models) | Models from any OpenAI-compatible API |
 | [openmetadata](https://github.com/naira-project/naira/tree/main/plugins/cmd/openmetadata) | OpenMetadata datasets |
 | [tech_radar](https://github.com/naira-project/naira/tree/main/plugins/cmd/tech_radar) | An admin-managed technology radar |
-| [thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/thalamus) | Models served by Thalamus |
 
 ### Verified and community
 
@@ -36,7 +35,7 @@ Listed from the folders in [`plugins/`](plugins/).
 
 | Plugin | Tier | Category | Maintainers | Description |
 |---|---|---|---|---|
-| _No plugins yet. [Add the first one.](CONTRIBUTING.md)_ | | | | |
+| [thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/thalamus) | Community | inference | Naira maintainers | Models served by Thalamus |
 
 Tiers:
 
