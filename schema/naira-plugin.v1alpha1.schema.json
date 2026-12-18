@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/naira-project/community-plugins/schema/naira-plugin.v1alpha1.schema.json",
+  "$id": "https://raw.githubusercontent.com/naira-project/community-plugins/main/schema/naira-plugin.v1alpha1.schema.json",
   "title": "Naira plugin manifest (naira-plugin.yaml)",
-  "description": "Manifest for one entry in the Naira plugin index, as proposed in RFC-010. Alpha: fields may change until the plugin contract is stable.",
+  "description": "Manifest for one entry in the Naira plugin index. Alpha: fields may change until the plugin contract is stable.",
   "type": "object",
   "additionalProperties": false,
   "required": ["apiVersion", "kind", "metadata", "spec"],
@@ -173,7 +173,14 @@
                   "required": { "type": "boolean" },
                   "secret": { "type": "boolean", "default": false },
                   "default": { "type": "string" }
-                }
+                },
+                "allOf": [
+                  {
+                    "description": "A variable with a default value cannot be required.",
+                    "if": { "required": ["default"] },
+                    "then": { "properties": { "required": { "const": false } } }
+                  }
+                ]
               }
             }
           }
