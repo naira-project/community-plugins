@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../schema/naira-plugin.v1alpha1.schema.json
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.depl-uses-litellm
+  version: 0.1.2
+spec:
+  displayName: Deployment Uses LiteLLM
+  description: Finds Kubernetes Deployments with LiteLLM keys in referenced Secrets and links them to the models those keys can access.
+  tier: official
+  categories:
+    - ai-gateway
+    - kubernetes
+  image: ghcr.io/naira-project/naira-plugin-depl-uses-litellm@sha256:4248766395cb2767267b6977511afd3d995bffbb14427e95e59ead1548ed8376
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/depl_uses_litellm
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
+  collects:
+    nodeKinds:
+      - deployment
+      - model
+    relationKinds:
+      - uses_model
+  configuration:
+    env:
+      - name: DEPL_USES_LITELLM_NAMED_HOSTS
+        description: Comma-separated list of named LiteLLM base URLs, for example host1=https://litellm.example.com,host2=http://litellm2.example.com:1234/base/. The name becomes the model path prefix.
+        required: true
+      - name: DEPL_USES_LITELLM_KUBECONFIG
+        description: Path to kubeconfig; if unset, in-cluster credentials are used.
+        required: false
+      - name: DEPL_USES_LITELLM_APIKEY_REGEXP
+        description: Regular expression for detecting LiteLLM API keys in the values of referenced Kubernetes Secrets.
+        required: false
+        default: "^sk-.{22}$"
+      - name: DEPL_USES_LITELLM_HTTP_TIMEOUT
+        description: HTTP request timeout for LiteLLM API calls.
+        required: false
+        default: 5s
+  permissions:
+    kubernetes:
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - list
+      # Secrets are read one by one by name. The plugin never lists Secrets.
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+        verbs:
+          - list
+    network:
+      - Configured LiteLLM hosts (GET /v1/models, sent with the key found in each Secret)

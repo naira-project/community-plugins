@@ -1,2 +1,3 @@
 * @naira-project/dev @naira-project/maintainer
 /.github/* @naira-project/auto
+/plugins/io.github.naira-project.depl-uses-litellm/ @naira-project/maintainer
