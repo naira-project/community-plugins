@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=../../schema/naira-plugin.v1alpha1.schema.json
 apiVersion: naira.dev/v1alpha1
 kind: Plugin
 metadata:

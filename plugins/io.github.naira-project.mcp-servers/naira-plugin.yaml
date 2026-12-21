@@ -1,0 +1,15 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.mcp-servers
+  version: 0.1.2
+spec:
+  displayName: MCP Servers
+  collects:
+    nodes:
+      - mcp_server
+      - mcp_tool
+    relations:
+      - kind: exposes
+        from: mcp_server
+        to: mcp_tool

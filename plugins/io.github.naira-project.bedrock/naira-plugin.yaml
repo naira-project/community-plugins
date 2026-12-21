@@ -1,0 +1,15 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.bedrock
+  version: 0.1.2
+spec:
+  displayName: Amazon Bedrock
+  collects:
+    nodes:
+      - model
+      - inference_endpoint
+    relations:
+      - kind: serves_model
+        from: inference_endpoint
+        to: model

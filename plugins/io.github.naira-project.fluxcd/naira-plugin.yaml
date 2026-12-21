@@ -1,0 +1,33 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.fluxcd
+  version: 0.1.2
+spec:
+  displayName: Flux CD
+  collects:
+    nodes:
+      - Kustomization.fluxcd
+      - HelmChart.fluxcd
+      - GitRepository.fluxcd
+      - deployment
+      - git_repository
+    relations:
+      - kind: sourced_from
+        from: Kustomization.fluxcd
+        to: GitRepository.fluxcd
+      - kind: sourced_from
+        from: HelmChart.fluxcd
+        to: GitRepository.fluxcd
+      - kind: references
+        from: GitRepository.fluxcd
+        to: git_repository
+      - kind: describes
+        from: Kustomization.fluxcd
+        to: deployment
+      - kind: describes
+        from: HelmChart.fluxcd
+        to: deployment
+      - kind: deployed_from
+        from: deployment
+        to: git_repository

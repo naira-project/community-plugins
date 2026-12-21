@@ -1,0 +1,24 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.litellm
+  version: 0.1.2
+spec:
+  displayName: LiteLLM
+  collects:
+    nodes:
+      - application
+      - mcp_server
+      - model
+      - inference_endpoint
+      - mcp_tool
+    relations:
+      - kind: uses_model
+        from: application
+        to: model
+      - kind: serves_model
+        from: inference_endpoint
+        to: model
+      - kind: exposes
+        from: mcp_server
+        to: mcp_tool

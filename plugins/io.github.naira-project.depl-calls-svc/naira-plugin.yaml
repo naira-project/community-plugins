@@ -1,0 +1,15 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.depl-calls-svc
+  version: 0.1.2
+spec:
+  displayName: Deployment Calls Service
+  collects:
+    nodes:
+      - deployment
+      - service
+    relations:
+      - kind: calls
+        from: deployment
+        to: service

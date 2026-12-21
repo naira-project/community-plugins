@@ -1,0 +1,12 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.tech-radar
+  version: 0.1.2
+spec:
+  displayName: Tech Radar
+  collects:
+    nodes:
+      - tech_radar
+      - tech_radar_entry
+    relations: []

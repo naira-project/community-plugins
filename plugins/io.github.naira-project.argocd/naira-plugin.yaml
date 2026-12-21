@@ -1,0 +1,30 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.argocd
+  version: 0.1.2
+spec:
+  displayName: Argo CD
+  collects:
+    nodes:
+      - Application.argocd
+      - deployment
+      - service
+      - k8s_resource
+      - git_repository
+    relations:
+      - kind: sourced_from
+        from: Application.argocd
+        to: git_repository
+      - kind: describes
+        from: Application.argocd
+        to: deployment
+      - kind: deployed_from
+        from: deployment
+        to: git_repository
+      - kind: deployed_from
+        from: service
+        to: git_repository
+      - kind: deployed_from
+        from: k8s_resource
+        to: git_repository
