@@ -25,8 +25,13 @@ spec:
     - path: screenshots/graph.png
       caption: Qdrant collections linked to embedding models in the Naira graph
   collects:
-    nodeKinds: [dataset, model]
-    relationKinds: [derived_from]
+    nodes:
+      - dataset
+      - model
+    relations:
+      - kind: derived_from
+        from: dataset
+        to: model
   configuration:
     env:
       - name: QDRANT_URL
