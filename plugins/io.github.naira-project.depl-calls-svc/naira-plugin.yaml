@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Deployment Calls Service
+  tier: official
   collects:
     nodes:
       - deployment

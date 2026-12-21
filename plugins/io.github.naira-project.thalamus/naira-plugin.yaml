@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Thalamus
+  tier: community
   collects:
     nodes:
       - model

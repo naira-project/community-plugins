@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: MCP Servers
+  tier: official
   collects:
     nodes:
       - mcp_server

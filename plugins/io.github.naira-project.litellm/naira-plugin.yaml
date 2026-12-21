@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: LiteLLM
+  tier: official
   collects:
     nodes:
       - application

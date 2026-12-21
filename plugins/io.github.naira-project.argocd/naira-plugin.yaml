@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Argo CD
+  tier: official
   collects:
     nodes:
       - Application.argocd

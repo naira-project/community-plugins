@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Deployment Uses Thalamus
+  tier: community
   collects:
     nodes:
       - deployment

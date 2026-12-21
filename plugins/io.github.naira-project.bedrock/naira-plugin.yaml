@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Amazon Bedrock
+  tier: official
   collects:
     nodes:
       - model

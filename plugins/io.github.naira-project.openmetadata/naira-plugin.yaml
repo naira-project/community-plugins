@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: OpenMetadata
+  tier: official
   collects:
     nodes:
       - dataset
