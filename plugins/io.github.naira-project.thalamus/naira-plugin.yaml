@@ -8,8 +8,8 @@ spec:
   tier: community
   collects:
     nodes:
-      - model
       - git_repository
+      - model
     relations:
       - kind: sourced_from
         from: model

@@ -8,27 +8,27 @@ spec:
   tier: official
   collects:
     nodes:
-      - Kustomization.fluxcd
-      - HelmChart.fluxcd
-      - GitRepository.fluxcd
       - deployment
+      - GitRepository.fluxcd
       - git_repository
+      - HelmChart.fluxcd
+      - Kustomization.fluxcd
     relations:
-      - kind: sourced_from
-        from: Kustomization.fluxcd
-        to: GitRepository.fluxcd
-      - kind: sourced_from
-        from: HelmChart.fluxcd
-        to: GitRepository.fluxcd
-      - kind: references
-        from: GitRepository.fluxcd
-        to: git_repository
-      - kind: describes
-        from: Kustomization.fluxcd
-        to: deployment
-      - kind: describes
-        from: HelmChart.fluxcd
-        to: deployment
       - kind: deployed_from
         from: deployment
         to: git_repository
+      - kind: describes
+        from: HelmChart.fluxcd
+        to: deployment
+      - kind: describes
+        from: Kustomization.fluxcd
+        to: deployment
+      - kind: references
+        from: GitRepository.fluxcd
+        to: git_repository
+      - kind: sourced_from
+        from: HelmChart.fluxcd
+        to: GitRepository.fluxcd
+      - kind: sourced_from
+        from: Kustomization.fluxcd
+        to: GitRepository.fluxcd

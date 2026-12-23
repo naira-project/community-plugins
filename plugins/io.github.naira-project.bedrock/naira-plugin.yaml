@@ -8,8 +8,8 @@ spec:
   tier: official
   collects:
     nodes:
-      - model
       - inference_endpoint
+      - model
     relations:
       - kind: serves_model
         from: inference_endpoint

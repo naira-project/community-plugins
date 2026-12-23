@@ -8,8 +8,8 @@ spec:
   tier: official
   collects:
     nodes:
-      - model
       - dataset
+      - model
     relations:
       - kind: trained_on
         from: model
