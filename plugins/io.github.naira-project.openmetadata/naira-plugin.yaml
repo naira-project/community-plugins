@@ -1,0 +1,15 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.openmetadata
+  version: 0.1.2
+spec:
+  displayName: OpenMetadata
+  tier: official
+  collects:
+    nodes:
+      - dataset
+    relations:
+      - kind: derived_from
+        from: dataset
+        to: dataset

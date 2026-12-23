@@ -19,7 +19,6 @@ Built and maintained by the Naira maintainers in [naira-project/naira](https://g
 | [bedrock](https://github.com/naira-project/naira/tree/main/plugins/cmd/bedrock) | AWS Bedrock foundation models and inference endpoints |
 | [depl_calls_svc](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_calls_svc) | Kubernetes Deployments to the Services they call |
 | [depl_uses_litellm](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_litellm) | Kubernetes Deployments to the models they reach through LiteLLM keys |
-| [depl_uses_thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_thalamus) | Kubernetes Deployments to the models they consume through Thalamus |
 | [fluxcd](https://github.com/naira-project/naira/tree/main/plugins/cmd/fluxcd) | Flux sources, Kustomizations and Helm charts |
 | [github](https://github.com/naira-project/naira/tree/main/plugins/cmd/github) | Deployments to their source repositories, with CODEOWNERS ownership |
 | [litellm](https://github.com/naira-project/naira/tree/main/plugins/cmd/litellm) | LiteLLM models and inference endpoints |
@@ -35,6 +34,7 @@ Listed from the folders in [`plugins/`](plugins/).
 
 | Plugin | Tier | Category | Maintainers | Description |
 |---|---|---|---|---|
+| [depl_uses_thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_thalamus) | Community | inference | Naira maintainers | Kubernetes Deployments to the models they consume through Thalamus |
 | [thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/thalamus) | Community | inference | Naira maintainers | Models served by Thalamus |
 
 Tiers:

@@ -1,0 +1,16 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.mlflow
+  version: 0.1.2
+spec:
+  displayName: MLflow
+  tier: official
+  collects:
+    nodes:
+      - dataset
+      - model
+    relations:
+      - kind: trained_on
+        from: model
+        to: dataset

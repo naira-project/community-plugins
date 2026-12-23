@@ -1,0 +1,16 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.thalamus
+  version: 0.1.2
+spec:
+  displayName: Thalamus
+  tier: community
+  collects:
+    nodes:
+      - git_repository
+      - model
+    relations:
+      - kind: sourced_from
+        from: model
+        to: git_repository

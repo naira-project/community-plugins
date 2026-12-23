@@ -1,0 +1,16 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.depl-uses-litellm
+  version: 0.1.2
+spec:
+  displayName: Deployment Uses LiteLLM
+  tier: official
+  collects:
+    nodes:
+      - deployment
+      - model
+    relations:
+      - kind: uses_model
+        from: deployment
+        to: model

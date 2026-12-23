@@ -1,0 +1,20 @@
+apiVersion: naira.dev/v1alpha1
+kind: Plugin
+metadata:
+  name: io.github.naira-project.github
+  version: 0.1.2
+spec:
+  displayName: GitHub
+  tier: official
+  collects:
+    nodes:
+      - deployment
+      - git_repository
+      - owner
+    relations:
+      - kind: built_from
+        from: deployment
+        to: git_repository
+      - kind: owned_by
+        from: git_repository
+        to: owner

@@ -139,21 +139,31 @@
           }
         },
         "collects": {
-          "description": "Node and relation kinds the plugin writes to the catalog.",
+          "description": "Node kinds the plugin writes to the catalog and the relations between them.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["nodeKinds"],
+          "required": ["nodes", "relations"],
           "properties": {
-            "nodeKinds": {
+            "nodes": {
               "type": "array",
               "minItems": 1,
               "uniqueItems": true,
               "items": { "type": "string", "pattern": "^[^/]+$" }
             },
-            "relationKinds": {
+            "relations": {
+              "description": "Relation shapes. Use an empty list if the plugin emits none.",
               "type": "array",
               "uniqueItems": true,
-              "items": { "type": "string", "pattern": "^[^/]+$" }
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "from", "to"],
+                "properties": {
+                  "kind": { "type": "string", "pattern": "^[^/]+$" },
+                  "from": { "type": "string", "pattern": "^[^/]+$" },
+                  "to": { "type": "string", "pattern": "^[^/]+$" }
+                }
+              }
             }
           }
         },
