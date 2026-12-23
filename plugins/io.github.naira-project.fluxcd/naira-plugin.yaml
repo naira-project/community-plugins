@@ -9,8 +9,8 @@ spec:
   collects:
     nodes:
       - deployment
-      - GitRepository.fluxcd
       - git_repository
+      - GitRepository.fluxcd
       - HelmChart.fluxcd
       - Kustomization.fluxcd
     relations:
