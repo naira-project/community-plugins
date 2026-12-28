@@ -5,8 +5,39 @@ metadata:
   version: 0.1.2
 spec:
   displayName: OpenAI API Models
+  description: Collects the model list from an OpenAI API compatible service.
   tier: official
+  categories:
+    - ai-gateway
+    - inference
+  image: ghcr.io/naira-project/naira-plugin-openai-api-models@sha256:3a4a896badee5fddb0b620bd8b08156a10ef02bbf66ef8a259d9517f9204572c
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/openai_api_models
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - model
     relations: []
+  configuration:
+    env:
+      - name: OPENAI_API_MODELS_BASE_URL
+        description: "base URL of the endpoint, without the \"/v1/models\" suffix, e.g.: \"https://litellm.example.com\" or \"http://gateway.example.com:1234/base/\""
+        required: true
+      - name: PATH_PREFIX
+        description: prefix for the emitted model Node paths, e.g. "litellm" produces "litellm/gpt-4o".
+        required: true
+      - name: OPENAI_API_MODELS_API_KEY
+        description: bearer token sent to the endpoint; if unset, the request is made unauthenticated.
+        required: false
+        secret: true
+      - name: OPENAI_API_MODELS_HTTP_TIMEOUT
+        description: "HTTP request timeout; defaults to: 5s."
+        required: false
+        default: "5s"
+  permissions:
+    network:
+      - OpenAI API compatible /v1/models endpoint

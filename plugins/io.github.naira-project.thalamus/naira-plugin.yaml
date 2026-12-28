@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Thalamus
+  image: ghcr.io/naira-project/naira-plugin-thalamus@sha256:4944b50eb1773c63b1d8bfa12ed2bc0018cd7a7da5ee734d233ed8803cc74362
   tier: community
   collects:
     nodes:

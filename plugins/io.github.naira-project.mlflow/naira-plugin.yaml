@@ -5,7 +5,18 @@ metadata:
   version: 0.1.2
 spec:
   displayName: MLflow
+  description: Collects registered models and their training datasets from MLflow.
   tier: official
+  categories:
+    - model-registry
+  image: ghcr.io/naira-project/naira-plugin-mlflow@sha256:b65659cf2b12b11c030ecd8c5e1d1c59ade8f8853906c11b36fd6793529760e2
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/mlflow
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - dataset
@@ -14,3 +25,24 @@ spec:
       - kind: trained_on
         from: model
         to: dataset
+  configuration:
+    env:
+      - name: MLFLOW_BASE_URL
+        description: Base URL of the MLflow tracking server.
+        required: false
+        default: "http://127.0.0.1:5000"
+      - name: MLFLOW_BEARER_TOKEN
+        description: Bearer token for the MLflow API.
+        required: false
+        secret: true
+      - name: MLFLOW_HTTP_TIMEOUT
+        description: Timeout for MLflow API requests.
+        required: false
+        default: "5s"
+      - name: PATH_PREFIX
+        description: Prefix for the emitted node paths.
+        required: false
+        default: "mlflow"
+  permissions:
+    network:
+      - MLflow REST API

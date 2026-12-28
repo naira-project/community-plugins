@@ -5,9 +5,26 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Tech Radar
+  description: Loads a technology radar from an admin-managed YAML file.
   tier: official
+  categories:
+    - governance
+  image: ghcr.io/naira-project/naira-plugin-tech-radar@sha256:951e2e160f2cfd19e01ee607638040c90ab08d098b86a947470de010f1783737
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/tech_radar
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - tech_radar
       - tech_radar_entry
     relations: []
+  configuration:
+    env:
+      - name: TECH_RADAR_CONFIG_PATH
+        description: path to the radar YAML file; defaults to /etc/naira/techradar/radar.yaml.
+        required: false
+        default: "/etc/naira/techradar/radar.yaml"

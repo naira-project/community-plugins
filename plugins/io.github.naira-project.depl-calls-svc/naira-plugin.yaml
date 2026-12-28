@@ -5,7 +5,18 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Deployment Calls Service
+  description: Discovers Kubernetes Deployments that reference Services and adds calls relations.
   tier: official
+  categories:
+    - kubernetes
+  image: ghcr.io/naira-project/naira-plugin-depl-calls-svc@sha256:2580c7033e42178252e262fac2552d503322a8a306a0f1dcb1b373067cd4dd6e
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/depl_calls_svc
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - deployment
@@ -14,3 +25,28 @@ spec:
       - kind: calls
         from: deployment
         to: service
+  configuration:
+    env:
+      - name: DEPL_CALLS_SVC_KUBECONFIG
+        description: Path to kubeconfig; if unset, in-cluster credentials are used.
+        required: false
+  permissions:
+    kubernetes:
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - list
+      - apiGroups:
+          - ""
+        resources:
+          - services
+        verbs:
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+        verbs:
+          - list

@@ -5,6 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Deployment Uses Thalamus
+  image: ghcr.io/naira-project/naira-plugin-depl-uses-thalamus@sha256:7b0fcb20f3bd6beb285d6ddf71deb4c62f8e8b3fb11ecfad2f7947388fa2a12d
   tier: community
   collects:
     nodes:

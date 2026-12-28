@@ -5,7 +5,19 @@ metadata:
   version: 0.1.2
 spec:
   displayName: LiteLLM
+  description: Collects models, inference endpoints, MCP servers and application usage from LiteLLM.
   tier: official
+  categories:
+    - ai-gateway
+    - mcp
+  image: ghcr.io/naira-project/naira-plugin-litellm@sha256:3eec66f0dd4903aeba185950f603b6c51d17f7943cba4431ab6b9a6237eec187
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/litellm
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - application
@@ -23,3 +35,36 @@ spec:
       - kind: uses_model
         from: application
         to: model
+  configuration:
+    env:
+      - name: LITELLM_BASE_URL
+        description: Base URL of the LiteLLM proxy.
+        required: false
+        default: "http://127.0.0.1:4000"
+      - name: LITELLM_API_KEY
+        description: LiteLLM API key, usually the master key; needed when LiteLLM requires authentication.
+        required: false
+        secret: true
+      - name: LITELLM_HTTP_TIMEOUT
+        description: Timeout for LiteLLM API requests.
+        required: false
+        default: "5s"
+      - name: LITELLM_METRICS_LOOKBACK
+        description: Time window in which a model needs requests to count as an active endpoint.
+        required: false
+        default: "24h"
+      - name: PATH_PREFIX
+        description: Prefix for the emitted node paths.
+        required: false
+        default: "litellm"
+  permissions:
+    kubernetes:
+      - apiGroups:
+          - naira.io
+        resources:
+          - appidentities
+        verbs:
+          - list
+    network:
+      - LiteLLM admin API
+      - MCP servers exposed by the LiteLLM proxy

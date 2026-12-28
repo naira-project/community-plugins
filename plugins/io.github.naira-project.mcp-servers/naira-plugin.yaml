@@ -5,7 +5,18 @@ metadata:
   version: 0.1.2
 spec:
   displayName: MCP Servers
+  description: Discovers configured MCP servers and the tools they expose.
   tier: official
+  categories:
+    - mcp
+  image: ghcr.io/naira-project/naira-plugin-mcp-servers@sha256:1b1e4c1fa9bab425812411a200b77aceb086fed28a07442d3c025e6ffa51ec63
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/mcp_servers
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - mcp_server
@@ -14,3 +25,22 @@ spec:
       - kind: exposes
         from: mcp_server
         to: mcp_tool
+  configuration:
+    env:
+      - name: MCP_ENDPOINTS
+        description: comma-separated list of MCP servers in "name=url"
+        required: true
+      - name: PATH_PREFIX
+        description: prefix for the emitted Node paths
+        required: true
+      - name: MCP_BEARER_TOKEN
+        description: bearer token sent to every configured server. Run a second plugin instance for servers needing a different credential.
+        required: false
+        secret: true
+      - name: MCP_HTTP_TIMEOUT
+        description: per-server HTTP timeout; defaults to 10s.
+        required: false
+        default: "10s"
+  permissions:
+    network:
+      - MCP servers listed in MCP_ENDPOINTS
