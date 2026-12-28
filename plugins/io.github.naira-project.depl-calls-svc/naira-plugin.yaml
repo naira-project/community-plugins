@@ -5,7 +5,7 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Deployment Calls Service
-  description: Discovers Kubernetes Deployments that reference Services and adds calls relations to the Naira catalog.
+  description: Discovers Kubernetes Deployments that reference Services and adds calls relations.
   tier: official
   categories:
     - kubernetes

@@ -5,7 +5,19 @@ metadata:
   version: 0.1.2
 spec:
   displayName: GitHub
+  description: Links Kubernetes Deployments to GitHub repositories through artifact attestations and collects code owners.
   tier: official
+  categories:
+    - source-control
+    - kubernetes
+  image: fill in
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/github
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - deployment
@@ -18,3 +30,49 @@ spec:
       - kind: owned_by
         from: git_repository
         to: owner
+  configuration:
+    env:
+      - name: GITHUB_ORG
+        description: limits collection to repositories whose attestations are verified for this GitHub organization, via "gh attestation verify --owner".
+        required: true
+      - name: GITHUB_TOKEN
+        description: GitHub API token used for repository metadata and CODEOWNERS, and passed as GH_TOKEN to "gh attestation verify". It is required even for public repositories. A classic token with no selected scopes is sufficient.
+        required: true
+        secret: true
+      - name: GITHUB_BASE_URL
+        description: GitHub API base URL; defaults to "https://api.github.com".
+        required: false
+        default: "https://api.github.com"
+      - name: GITHUB_HTTP_TIMEOUT
+        description: GitHub API request timeout; defaults to "10s".
+        required: false
+        default: "10s"
+      - name: GITHUB_ATTESTATION_TIMEOUT
+        description: timeout for a single "gh attestation verify" invocation; defaults to "30s".
+        required: false
+        default: "30s"
+      - name: GH_CLI_PATH
+        description: path to the "gh" binary; defaults to "gh" (resolved from PATH).
+        required: false
+        default: "gh"
+      - name: KUBECONFIG
+        description: path to a kubeconfig file; when unset, in-cluster configuration is used.
+        required: false
+  permissions:
+    kubernetes:
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+        verbs:
+          - list
+    network:
+      - GitHub REST API
+      - GitHub attestation API and Sigstore trust root, through the gh CLI
+      - Container registries of the verified images, through the gh CLI

@@ -5,7 +5,19 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Deployment Uses LiteLLM
+  description: Finds LiteLLM API keys in Secrets used by Kubernetes Deployments and links them to the models they can use.
   tier: official
+  categories:
+    - kubernetes
+    - ai-gateway
+  image: fill in
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/depl_uses_litellm
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - deployment
@@ -14,3 +26,41 @@ spec:
       - kind: uses_model
         from: deployment
         to: model
+  configuration:
+    env:
+      - name: DEPL_USES_LITELLM_NAMED_HOSTS
+        description: "comma-separated list of named LiteLLM base URLs, e.g.: \"host1=https://litellm.example.com,host2=http://litellm2.example.com:1234/base/\""
+        required: true
+      - name: DEPL_USES_LITELLM_KUBECONFIG
+        description: path to kubeconfig file; if unset, in-cluster config is used.
+        required: false
+      - name: DEPL_USES_LITELLM_APIKEY_REGEXP
+        description: "custom regexp to match API keys; defaults to: \"^sk-.{22}$\" (LiteLLM API keys format as of May 2026)"
+        required: false
+        default: "^sk-.{22}$"
+      - name: DEPL_USES_LITELLM_HTTP_TIMEOUT
+        description: "HTTP request timeout for LiteLLM API calls; defaults to: 5s."
+        required: false
+        default: "5s"
+  permissions:
+    kubernetes:
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+        verbs:
+          - list
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+    network:
+      - LiteLLM API on every host in DEPL_USES_LITELLM_NAMED_HOSTS

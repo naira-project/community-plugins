@@ -5,7 +5,18 @@ metadata:
   version: 0.1.2
 spec:
   displayName: Amazon Bedrock
+  description: Discovers Amazon Bedrock foundation models and their active inference endpoints.
   tier: official
+  categories:
+    - cloud-ai-service
+  image: fill in
+  nairaApiVersions: ">=0.1.2 <0.2.0"
+  source: https://github.com/naira-project/naira
+  homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/bedrock
+  license: Apache-2.0
+  maintainers:
+    - name: Naira Project
+      github: naira-project
   collects:
     nodes:
       - inference_endpoint
@@ -14,3 +25,29 @@ spec:
       - kind: serves_model
         from: inference_endpoint
         to: model
+  configuration:
+    env:
+      - name: AWS_ACCESS_KEY_ID
+        description: Access key ID of a specific IAM user instance. This key ID, alongside this IAM user's secret access key, is used for authorizing the user to consume resources that they are permitted to.
+        required: true
+        secret: true
+      - name: AWS_SECRET_ACCESS_KEY
+        description: Access key secret of a specific IAM user instance. This is used with the access key ID as an authorization mechanism.
+        required: true
+        secret: true
+      - name: REGIONS
+        description: Space-separated list of regions. Defaults to us-east-1.
+        required: false
+        default: "us-east-1"
+      - name: METRICS_LOOKBACK
+        description: Total period over which AWS CloudWatch is queried for inference endpoint specific metrics. Defaults to 24h.
+        required: false
+        default: "24h"
+      - name: PATH_PREFIX
+        description: Prefix for the emitted node paths.
+        required: false
+        default: "bedrock"
+  permissions:
+    network:
+      - Amazon Bedrock API
+      - Amazon CloudWatch API
