@@ -10,7 +10,7 @@ spec:
   categories:
     - ai-gateway
     - mcp
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-litellm@sha256:3eec66f0dd4903aeba185950f603b6c51d17f7943cba4431ab6b9a6237eec187
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/litellm

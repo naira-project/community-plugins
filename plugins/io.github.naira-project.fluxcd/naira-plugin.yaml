@@ -10,7 +10,7 @@ spec:
   categories:
     - gitops
     - kubernetes
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-fluxcd@sha256:92cc20e263ecb9a36f41b4a198ad5913b7febc1b57e05d31ea25cfc94b386626
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/fluxcd

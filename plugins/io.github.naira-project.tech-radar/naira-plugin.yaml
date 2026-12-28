@@ -9,7 +9,7 @@ spec:
   tier: official
   categories:
     - governance
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-tech-radar@sha256:951e2e160f2cfd19e01ee607638040c90ab08d098b86a947470de010f1783737
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/tech_radar

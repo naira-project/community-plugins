@@ -9,7 +9,7 @@ spec:
   tier: official
   categories:
     - cloud-ai-service
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-bedrock@sha256:b937f3503c0a0b519a647df7a91cda716096b05549bb14f6461ae990d2b84d1e
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/bedrock

@@ -10,7 +10,7 @@ spec:
   categories:
     - source-control
     - kubernetes
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-github@sha256:da4839eff87ef0e1adbca4535d625a0ee87abfb92e87d80bc84059b4a2982d60
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/github

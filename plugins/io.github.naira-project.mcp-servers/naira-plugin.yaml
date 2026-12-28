@@ -9,7 +9,7 @@ spec:
   tier: official
   categories:
     - mcp
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-mcp-servers@sha256:1b1e4c1fa9bab425812411a200b77aceb086fed28a07442d3c025e6ffa51ec63
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/mcp_servers

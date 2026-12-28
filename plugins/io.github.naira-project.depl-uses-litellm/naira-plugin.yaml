@@ -10,7 +10,7 @@ spec:
   categories:
     - kubernetes
     - ai-gateway
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-depl-uses-litellm@sha256:4248766395cb2767267b6977511afd3d995bffbb14427e95e59ead1548ed8376
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/depl_uses_litellm

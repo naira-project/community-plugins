@@ -10,7 +10,7 @@ spec:
   categories:
     - ai-gateway
     - inference
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-openai-api-models@sha256:3a4a896badee5fddb0b620bd8b08156a10ef02bbf66ef8a259d9517f9204572c
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/openai_api_models

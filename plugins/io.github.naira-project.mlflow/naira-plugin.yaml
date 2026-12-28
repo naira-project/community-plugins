@@ -9,7 +9,7 @@ spec:
   tier: official
   categories:
     - model-registry
-  image: fill in
+  image: ghcr.io/naira-project/naira-plugin-mlflow@sha256:b65659cf2b12b11c030ecd8c5e1d1c59ade8f8853906c11b36fd6793529760e2
   nairaApiVersions: ">=0.1.2 <0.2.0"
   source: https://github.com/naira-project/naira
   homepage: https://github.com/naira-project/naira/tree/v0.1.2/plugins/cmd/mlflow
